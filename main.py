@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Write the Lock the Character, Lock the Look entry to the output directory."""
+"""Write the Lock the Character, Lock the Look entry to the output directory.
+
+The formula text lives in entry.txt and is written unchanged after
+validation, so repeated runs are byte-identical.
+"""
 import os
 from pathlib import Path
 
@@ -16,5 +20,6 @@ def main() -> None:
     (out_dir / "entry.txt").write_text(text, encoding="utf-8")
 
 
+# Direct execution only; importing this module writes nothing.
 if __name__ == "__main__":
     main()
